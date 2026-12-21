@@ -160,6 +160,7 @@ DeaDBeeF 的 UI 佈局結構與各外掛偏好設定通常隱藏在系統組態�
 
 * **應用程式選單整合**：`deadbeef-coverflow.desktop` 預設採用 `Exec=deadbeef-coverflow --show %F`，從選單點擊即可隨時快速叫出主視窗。
 * **開機自動啟動整合**：`~/.config/autostart/deadbeef.desktop` 採用 `Exec=deadbeef-coverflow`，開機登入後自動常駐於系統匣，不干擾桌面。
+* **系統匣專用留白圖示 (`deadbeef_tray_icon`)**：內建 `16x16` 至 `256x256` 多尺寸、四周保留均勻透明邊距的系統匣專用圖示，自動由 `build_deb.sh` 與 `build_plugin.sh` 安裝至 `hicolor` 圖示主題，避免在 `mate-panel` 等工作列中圖示過大貼邊，與系統音量、fcitx5 等圖示維持一致的視覺大小與留白空間。
 
 ---
 
@@ -169,12 +170,12 @@ DeaDBeeF 的 UI 佈局結構與各外掛偏好設定通常隱藏在系統組態�
 
 ### 方法一：安裝獨立打包好的 Debian / Ubuntu 套件（推薦）
 
-若您使用的是 **Ubuntu 24.04 (noble)**、**Linux Mint 22.x** 或相容的 Debian 系列系統，可以直接安裝已編譯好的獨立 deb 套件。
+若您使用的是 **Ubuntu 24.04 (noble) / 26.04 (resolute)**、**Linux Mint 22.x / 27** 或相容的 Debian 系列系統，可以直接安裝已編譯好的獨立 deb 套件。
 本套件命名為 `deadbeef-coverflow`，安裝在獨立路徑，**絕不衝突** 系統原有的官方 `deadbeef` 套件：
 
 ```bash
 # 1. 直接安裝預編譯 package
-sudo dpkg -i deadbeef-coverflow_1.10.3-1~mint22.3_amd64.deb
+sudo dpkg -i deadbeef-coverflow_1.10.3-1~mint27_amd64.deb
 
 # 2. 啟動播放器（顯示主視窗並常駐系統匣）
 deadbeef-coverflow --show
@@ -183,7 +184,7 @@ deadbeef-coverflow --show
 deadbeef-coverflow
 ```
 
-若您修改了原始碼，也可以隨時一鍵重新打包 deb：
+若您修改了原始碼，也可以隨時一鍵重新打包 deb（腳本會自動偵測系統發行版標籤如 `mint27` / `mint22.3`，並依序從 `/opt/deadbeef-1.10.3`、`/opt/deadbeef` 或 `/opt/deadbeef-coverflow` 尋找 DeaDBeeF 1.10.3 基礎執行檔）：
 ```bash
 ./build_deb.sh
 ```
@@ -308,6 +309,7 @@ sudo make install
 - **D-Bus 開發檔** (`libdbus-1-dev >= 1.10`)
 - **X11 函式庫開發檔** (`libx11-dev`)
 - **GdkPixbuf 開發檔** (`libgdk-pixbuf-2.0-dev`)
+- **libmpv 函式庫** (`libmpv2`；選配 `libmpv-dev`，專案已內附 mpv 標頭檔)
 
 ### 執行期環境：
 - 支援 OpenGL 2.1+ / OpenGL 3.0+ 之顯示卡驅動程式（Intel、AMD、NVIDIA 均可）。

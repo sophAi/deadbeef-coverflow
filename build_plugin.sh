@@ -209,6 +209,28 @@ if [ "$DO_INSTALL" = true ]; then
         fi
     fi
 
+    # Install padded tray icon (deadbeef_tray_icon) for clean panel padding
+    if [ "$INSTALL_DEST" = "${SYSTEM_PLUGIN_DIR}" ]; then
+        ICON_BASE="/usr/share/icons/hicolor"
+        for sz in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 192x192 256x256; do
+            if [ -f "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" ]; then
+                sudo mkdir -p "${ICON_BASE}/${sz}/apps"
+                sudo cp "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" "${ICON_BASE}/${sz}/apps/deadbeef_tray_icon.png"
+            fi
+        done
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            sudo gtk-update-icon-cache -q -t -f "${ICON_BASE}" || true
+        fi
+    else
+        ICON_BASE="${HOME}/.local/share/icons/hicolor"
+        for sz in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 192x192 256x256; do
+            if [ -f "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" ]; then
+                mkdir -p "${ICON_BASE}/${sz}/apps"
+                cp "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" "${ICON_BASE}/${sz}/apps/deadbeef_tray_icon.png"
+            fi
+        done
+    fi
+
     echo -e "\n${BOLD}${GREEN}✔ Installation complete!${RESET}"
     echo -e "Plugins installed to: ${BOLD}${INSTALL_DEST}/${RESET}"
 else

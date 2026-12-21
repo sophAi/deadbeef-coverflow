@@ -78,6 +78,8 @@ if [ -d "/opt/deadbeef-1.10.3" ] && [ -x "/opt/deadbeef-1.10.3/deadbeef" ]; then
     BASE_SRC="/opt/deadbeef-1.10.3"
 elif [ -d "/opt/deadbeef" ] && [ -x "/opt/deadbeef/deadbeef" ]; then
     BASE_SRC="/opt/deadbeef"
+elif [ -d "/opt/deadbeef-coverflow" ] && [ -x "/opt/deadbeef-coverflow/deadbeef" ]; then
+    BASE_SRC="/opt/deadbeef-coverflow"
 fi
 
 if [ -z "${BASE_SRC}" ]; then
@@ -165,6 +167,9 @@ for sz in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 192x192 256x256; do
         mkdir -p "${STAGING_DIR}/usr/share/icons/hicolor/${sz}/apps"
         if [ -f "${SCRIPT_DIR}/icons/${sz}/deadbeef.png" ]; then
             cp "${SCRIPT_DIR}/icons/${sz}/deadbeef.png" "${STAGING_DIR}/usr/share/icons/hicolor/${sz}/apps/${PACKAGE_NAME}.png"
+        fi
+        if [ -f "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" ]; then
+            cp "${SCRIPT_DIR}/icons/${sz}/deadbeef_tray_icon.png" "${STAGING_DIR}/usr/share/icons/hicolor/${sz}/apps/deadbeef_tray_icon.png"
         fi
     fi
 done
